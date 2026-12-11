@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Isabella Gallego · Portafolio de animación e ilustración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --ink:#241a3a; --card:#fffdf6; --card-ink:#241a3a;
+  --yellow:#ffd95e; --pink:#f3a0d6; --teal:#7fe3cf; --purple:#b79cff; --orange:#ffc98a; --blue:#8fbcff; --lime:#a4e3a8; --night:#3a2a78; --moon:#ffe9a8;
+  --display:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--card:#2b2145;--card-ink:#fff8e8}
+}
+:root[data-theme="dark"]{--card:#2b2145;--card-ink:#fff8e8}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--yellow);color:var(--ink);font-family:var(--body);font-weight:500;font-size:1.05rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:20}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(2.2rem,6vw,3.6rem);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;color:#fff;text-shadow:4px 4px 0 var(--ink);margin-bottom:1.6rem}
+h2::before{content:"✦ ";color:var(--yellow);-webkit-text-stroke:0;text-shadow:none}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;padding:.6rem .8rem}
+nav a{font-weight:800;text-decoration:none;color:#fff;padding:.25rem .8rem;border-radius:99px;font-size:.95rem}
+nav a:hover{background:var(--pink);color:var(--ink)}
+
+section{padding:4.5rem 1.2rem 5.5rem;position:relative}
+.wrap{max-width:1040px;margin:0 auto;position:relative}
+section::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.5px,transparent 2.2px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px);background-size:97px 97px,57px 57px;background-position:0 0,31px 43px}
+#hero::before{opacity:.9}
+.moon{position:absolute;top:2.2rem;right:7%;width:96px;height:96px;border-radius:50%;box-shadow:inset -24px 8px 0 0 var(--moon);transform:rotate(-12deg);filter:drop-shadow(0 0 14px rgba(255,233,168,.7))}
+.spark{position:absolute;width:26px;height:26px;background:var(--moon);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2.8s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(.55) rotate(25deg);opacity:.5}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:44px;width:100%;display:block}
+#hero{background:radial-gradient(circle at 80% 20%,#5b3fb0,var(--night) 60%);color:#fff4d6;overflow:hidden} #sobre{background:var(--pink)} #skills{background:var(--teal)}
+#d2{background:var(--purple)} #d3{background:var(--orange)} #juegos{background:var(--lime)} #contacto{background:var(--blue)}
+
+.card{background:var(--card);color:var(--card-ink);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:1.4rem}
+
+/* Hero */
+#hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;min-height:68vh}
+.hi{display:inline-block;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);font-weight:800;padding:.3rem 1rem;border-radius:99px;transform:rotate(-3deg);margin-bottom:1rem}
+h1{font-size:clamp(2.6rem,8vw,5rem);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink)}
+.role{font-size:1.25rem;font-weight:800;margin:1.4rem 0 1.6rem;max-width:30ch;color:#fff4d6}
+.btn{display:inline-block;background:var(--pink);color:var(--ink);font-weight:800;text-decoration:none;border:3px solid var(--ink);border-radius:99px;padding:.7rem 1.4rem;box-shadow:4px 4px 0 var(--ink);margin:0 .5rem .6rem 0;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--teal)}
+
+/* Slots para tus ilustraciones */
+.slot{display:grid;place-items:center;position:relative;cursor:pointer;border:3px dashed var(--ink);border-radius:26px;background:rgba(255,255,255,.45);text-align:center;font-weight:800;padding:1rem;overflow:hidden;min-height:180px}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.slot img{display:none;max-width:100%;max-height:100%;object-fit:contain}
+.slot.filled{border:3px solid var(--ink);background:rgba(255,255,255,.55);padding:.8rem;box-shadow:5px 5px 0 var(--ink)}
+.slot.filled img{display:block}
+.slot.filled span{display:none}
+.slot span{pointer-events:none;font-size:.95rem}
+.slot span b{display:block;font-size:2rem;line-height:1}
+.hero-art{min-height:380px;border-radius:50% 46% 54% 50%/52% 50% 50% 48%;background:radial-gradient(circle at 35% 30%,var(--moon),var(--pink) 50%,#8e6bff);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink),0 0 40px rgba(255,233,168,.5)}
+.hero-art.filled{background:none;border:none;box-shadow:none;padding:0}
+.hero-art.photo.filled{background:var(--pink);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink),0 0 40px rgba(255,233,168,.5)}
+.hero-art.photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center 30%}
+
+/* Sobre mí */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.about p{margin:.2rem 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.chip{border:2.5px solid var(--ink);border-radius:99px;padding:.15rem .8rem;font-weight:800;font-size:.9rem;background:var(--yellow);color:var(--ink)}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem}
+.skills h3{font-size:1.5rem;margin-bottom:.6rem}
+.skills .card:nth-child(1){transform:rotate(-1.2deg)} .skills .card:nth-child(2){transform:rotate(1deg)}
+.skills .card:nth-child(3){transform:rotate(-.8deg)} .skills .card:nth-child(4){transform:rotate(1.2deg)}
+
+/* Proyectos */
+.projects{display:grid;gap:1.6rem}
+.proj{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.4rem;align-items:center}
+.proj:nth-child(even){grid-template-columns:1.1fr .9fr}
+.proj:nth-child(even) .slot{order:2}
+.proj .slot{min-height:230px;background:rgba(169,139,255,.25)}
+.proj h3{font-size:1.7rem;margin-bottom:.2rem}
+.meta{font-weight:800;opacity:.75;margin:0 0 .6rem}
+.proj ul{margin:.6rem 0 0;padding-left:1.2rem}
+
+/* Categorías */
+.sub{margin-top:2rem}.sub:first-of-type{margin-top:0}
+.sub h3{display:inline-block;background:var(--card);color:var(--card-ink);border:3px solid var(--ink);border-radius:99px;padding:.2rem 1.2rem;font-size:1.35rem;box-shadow:4px 4px 0 var(--ink);margin-bottom:1.2rem}
+
+/* Visor de imagen */
+.slot.filled[data-title]{cursor:zoom-in}
+.slot.filled[data-title] input{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(36,26,58,.9);display:none;place-items:center;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem calc(1rem + env(safe-area-inset-bottom,0px))}
+.lb.open{display:grid}
+.lb-card{position:relative;width:100%;max-width:880px;max-height:100%;overflow:auto;background:var(--card);color:var(--card-ink);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:1.2rem}
+.lb-img{display:grid;place-items:center;background:var(--purple);border:3px solid var(--ink);border-radius:18px;padding:1rem}
+.lb-img img,.lb-img video{max-width:100%;max-height:58vh;object-fit:contain;display:block}
+.lb-img [hidden]{display:none}
+.slot[data-video]::before{content:"\25B6";position:absolute;top:.7rem;right:.7rem;width:42px;height:42px;border-radius:50%;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);display:grid;place-items:center;font-size:1rem;z-index:1;pointer-events:none;box-shadow:3px 3px 0 var(--ink)}
+.lb-card h3{font-size:clamp(1.6rem,4vw,2.2rem);margin:1rem 0 .3rem}
+.lb-card p{margin:0}
+.lb-x{position:absolute;top:.6rem;right:.6rem;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--yellow);color:var(--ink);font:800 1.3rem var(--body);cursor:pointer;box-shadow:3px 3px 0 var(--ink);z-index:2}
+/* Paneles */
+.gallery .slot.filled{padding:.8rem .8rem 2.9rem;transition:transform .15s,box-shadow .15s}
+.gallery .slot.filled::after{content:attr(data-title);position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;font-weight:800;font-size:.95rem;padding:.45rem .6rem;pointer-events:none}
+.gallery .slot.filled:hover{transform:translateY(-6px) rotate(0);box-shadow:8px 10px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){.gallery .slot.filled{transition:none}}
+/* Galería */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.4rem}
+.gallery .slot{aspect-ratio:1;background:rgba(255,255,255,.5)}
+.gallery .slot:nth-child(odd){transform:rotate(-2deg)} .gallery .slot:nth-child(even){transform:rotate(1.6deg)}
+.tip{background:var(--ink);color:#fff;border-radius:16px;padding:.8rem 1.1rem;font-weight:700;margin-top:1.6rem;font-size:.95rem}
+
+/* Premios */
+.award{display:flex;gap:1.2rem;align-items:flex-start}
+.medal{flex:none;width:76px;height:76px;border-radius:50%;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:1.7rem;box-shadow:3px 3px 0 var(--ink)}
+.events{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.events .chip{background:#fff;font-size:.95rem}
+
+/* Contacto */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.contact a.card{text-decoration:none;font-weight:800;display:block;transition:transform .15s}
+.contact a.card:hover{transform:translateY(-4px) rotate(-1deg)}
+.contact small{display:block;font-weight:700;opacity:.7}
+.contact span.val{overflow-wrap:anywhere}
+footer{background:var(--ink);color:#fff;text-align:center;padding:1.4rem 1rem calc(1.4rem + env(safe-area-inset-bottom,0px));font-weight:700}
+
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.bob,.spark{animation:none}html{scroll-behavior:auto}.btn,.contact a.card{transition:none}}
+@media (max-width:760px){
+  #hero .wrap,.about,.proj,.proj:nth-child(even){grid-template-columns:1fr}
+  .proj:nth-child(even) .slot{order:0}
+  .hero-art{min-height:300px}
+  section{padding:3.5rem 1rem 5rem}
+}
+
+/* Edición */
+.slot[tabindex]{cursor:pointer}
+.slot.soon{cursor:default;border-style:solid;opacity:.92}
+.slot small{display:block;font-size:.8rem;font-weight:700;opacity:.7;margin-top:.3rem}
+.fld{display:block;font-weight:800;margin:.9rem 0}
+.fld input,.fld textarea{display:block;width:100%;margin-top:.3rem;font:inherit;font-weight:500;padding:.6rem .8rem;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.ownerpill{position:fixed;left:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));z-index:15;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:.3rem .9rem;font-weight:800;font-size:.85rem;box-shadow:3px 3px 0 var(--ink)}
+.lb-card .btn{margin-top:1rem}
+@media (max-width:760px){.ownerpill{font-size:.78rem}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones">
+  <a href="#hero">Inicio</a><a href="#sobre">Sobre mí</a><a href="#skills">Herramientas</a>
+  <a href="#d2">2D</a><a href="#d3">3D</a><a href="#juegos">Videojuegos</a><a href="#contacto">Contacto</a>
+</nav>
+
+<section id="hero">
+  <span class="moon" aria-hidden="true"></span>
+  <span class="spark" style="top:22%;left:6%" aria-hidden="true"></span>
+  <span class="spark" style="top:60%;left:46%;width:18px;height:18px;animation-delay:.9s" aria-hidden="true"></span>
+  <span class="spark" style="top:14%;left:52%;width:20px;height:20px;animation-delay:1.7s" aria-hidden="true"></span>
+  <span class="spark" style="bottom:20%;right:8%;animation-delay:.4s" aria-hidden="true"></span>
+  <div class="wrap">
+    <div>
+      
+      <h1>¡Hola, soy Isabella!</h1>
+      <p class="role">Ingeniera en Multimedia enfocada en la animación, la ilustración y la creación de historias visuales.</p>
+      <a class="btn" href="#d2">Ver mi trabajo</a><a class="btn alt" href="#contacto">Hablemos</a>
+    </div>
+    <div class="slot hero-art photo bob" data-id="hero" data-title="Foto de Isabella" data-kind="image" data-url="media/foto_isabella.jpg" tabindex="0" role="button"><img alt="Foto de Isabella"><span></span></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q150 0 300 22 T600 22 T900 22 T1200 22 V44 H0Z" fill="#f3a0d6" stroke="#241a3a" stroke-width="3"/></svg>
+</section>
+
+<section id="sobre">
+  <div class="wrap">
+    <h2>Sobre mí</h2>
+    <div class="about">
+      <div class="card">
+        <p>Soy estudiante de últimos semestres de Ingeniería en Multimedia y me interesan especialmente la animación, la ilustración y la producción audiovisual. Me gusta contar historias y darles vida a través de las ideas, los guiones, los personajes y la animación.</p>
+        <p style="margin-top:.8rem">Disfruto ser parte del proceso creativo, explorar diferentes formas de expresión visual y trabajar en equipo para llevar las ideas a la pantalla. Me motiva aprender cosas nuevas, experimentar y seguir desarrollando mis habilidades en cada proyecto.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.5rem">Lo que hago</h3>
+        <div class="chips">
+          <span class="chip">Ilustración</span><span class="chip">Animación 2D</span><span class="chip">Animación 3D</span>
+          <span class="chip">Modelos 3D</span><span class="chip">UVs y texturas</span>
+          <span class="chip">Concept art</span><span class="chip">Guion</span><span class="chip">Storyboard</span>
+          <span class="chip">Diseño de personajes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q150 44 300 22 T600 22 T900 22 T1200 22 V44 H0Z" fill="#7fe3cf" stroke="#241a3a" stroke-width="3"/></svg>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Mis herramientas</h2>
+    <div class="skills">
+      <div class="card"><h3>2D</h3><p>Krita<br>Adobe Illustrator</p></div>
+      <div class="card"><h3>3D</h3><p>Autodesk Maya<br>Blender</p></div>
+      <div class="card"><h3>Video y audio</h3><p>DaVinci Resolve<br>Adobe Premiere Pro<br>Adobe Audition</p></div>
+      <div class="card"><h3>Código y motores</h3><p>Unity<br>Python<br>C++</p></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q150 0 300 22 T600 22 T900 22 T1200 22 V44 H0Z" fill="#b79cff" stroke="#241a3a" stroke-width="3"/></svg>
+</section>
+
+<section id="d2">
+  <div class="wrap">
+    <h2>2D</h2>
+      <div class="sub"><h3>Ilustraciones</h3><div class="gallery"><div class="slot" data-id="d2-ilus-1" data-title="Fanart Luz" data-desc="" data-kind="image" data-url="media/luz.png" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-ilus-2" data-title="Fanart KAIJU N8" data-desc="" data-kind="image" data-url="media/kaiju.png" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-ilus-3" data-title="Fanart Haikyuu" data-desc="" data-kind="image" data-url="media/haikyuu.png" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-ilus-4" data-title="Ilustración" data-desc="" data-kind="image" data-url="media/ilustracion.png" tabindex="0" role="button"><img alt=""><span></span></div></div></div>
+      <div class="sub"><h3>Animaciones</h3><div class="gallery"><div class="slot" data-id="d2-anim-1" data-title="CAPY! WE HAVE A PROBLEM" data-desc="Historia de un astronauta y su compañero Capy en busca de su amigo perdido en la luna. Lo que no sabe es que tendrá que enfrentarse a muchas criaturas que viven en ella." data-kind="video" data-url="media/capy.mp4" data-poster="media/poster_capy.jpg" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-anim-2" data-title="Astronauta" data-desc="" data-kind="image" data-url="media/astronauta.gif" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-anim-3" data-title="Capy" data-desc="" data-kind="image" data-url="media/capy.gif" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-anim-4" data-title="Concept art" data-desc="" data-kind="image" data-url="media/concept.jpeg" tabindex="0" role="button"><img alt=""><span></span></div></div></div>
+      <div class="sub"><h3>GIFs animados</h3><div class="gallery"><div class="slot" data-id="d2-gif-1" data-title="Tecla F" data-desc="Instrucción científicos" data-kind="image" data-url="media/tecla_f.gif" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-gif-2" data-title="Tecla Espacio" data-desc="Instrucción científicos" data-kind="image" data-url="media/tecla_espacio.gif" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-gif-3" data-title="Tecla M" data-desc="Instrucción científicos" data-kind="image" data-url="media/tecla_m.gif" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-gif-4" data-title="Tomi el tomate" data-desc="" data-kind="image" data-url="media/tom3.gif" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-gif-5" data-title="Tomi el tomate" data-desc="" data-kind="image" data-url="media/tomato_mintor.gif" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d2-gif-6" data-title="Tomi el tomate" data-desc="" data-kind="image" data-url="media/leer_tomato.gif" tabindex="0" role="button"><img alt=""><span></span></div></div></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q150 44 300 22 T600 22 T900 22 T1200 22 V44 H0Z" fill="#ffc98a" stroke="#241a3a" stroke-width="3"/></svg>
+</section>
+
+<section id="d3">
+  <div class="wrap">
+    <h2>3D</h2>
+      <div class="sub"><h3>Modelado y render</h3><div class="gallery"><div class="slot" data-id="d3-mod-1" data-title="Casa" data-desc="" data-kind="image" data-url="media/Casa.jpg" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d3-mod-2" data-title="Lego Zoey" data-desc="" data-kind="image" data-url="media/lego.jpg" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d3-mod-3" data-title="Bodegón" data-desc="" data-kind="image" data-url="media/bodegon.jpg" tabindex="0" role="button"><img alt=""><span></span></div></div></div>
+      <div class="sub"><h3>Animaciones 3D</h3><div class="gallery"><div class="slot" data-id="d3-anim3d-1" data-title="Next Semester" data-desc="Animación 3D con la canción “Next Semester” de Twenty One Pilots, sobre hasta dónde puede llegar el límite de un estudiante en su vida académica." data-kind="video" data-url="media/next.mp4" data-poster="media/poster_next.jpg" tabindex="0" role="button"><img alt=""><span></span></div></div></div>
+      <div class="sub"><h3>Esculpidos</h3><div class="gallery"><div class="slot" data-id="d3-esc-1" data-title="Pez diablo" data-desc="" data-kind="image" data-url="media/PEZ2.jpg" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="d3-esc-2" data-title="Zombie" data-desc="" data-kind="image" data-url="media/Zombie.jpg" tabindex="0" role="button"><img alt=""><span></span></div></div></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q150 0 300 22 T600 22 T900 22 T1200 22 V44 H0Z" fill="#a4e3a8" stroke="#241a3a" stroke-width="3"/></svg>
+</section>
+
+<section id="juegos">
+  <div class="wrap">
+    <h2>Videojuegos</h2>
+      <div class="sub"><h3>Days of Witchcraft</h3><div class="gallery"><div class="slot" data-id="juegos-dow-1" data-title="Demo" data-desc="Videojuego 2D desarrollado en Unity para aplicar principios de colisiones. El objetivo del juego: hacer que Sabrina se convierta en una bruja de verdad." data-kind="video" data-url="media/demo.mp4" data-poster="media/poster_demo.jpg" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="juegos-dow-2" data-title="Personajes" data-desc="" data-kind="image" data-url="media/dow_personajes_1.png" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="juegos-dow-3" data-title="Personajes" data-desc="" data-kind="image" data-url="media/dow_personajes_2.png" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="juegos-dow-4" data-title="Assets de ingredientes" data-desc="" data-kind="image" data-url="media/dow_ingredientes.png" tabindex="0" role="button"><img alt=""><span></span></div></div></div>
+      <div class="sub"><h3>BoomByte</h3><div class="gallery"><div class="slot" data-id="juegos-bb-1" data-title="BoomByte (tráiler)" data-desc="BoomByte – Videojuego de realidad virtual, 2026. Juego de RV creado para conmemorar los 25 años del programa de Ingeniería en Multimedia de la universidad." data-kind="video" data-url="media/trailer.mp4" data-poster="media/poster_trailer.jpg" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="juegos-bb-2" data-title="Concept art" data-desc="" data-kind="image" data-url="media/conncept_art.png" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="juegos-bb-3" data-title="Objetos y texturas" data-desc="" data-kind="image" data-url="media/objetos_y_texturas.png" tabindex="0" role="button"><img alt=""><span></span></div><div class="slot" data-id="juegos-bb-4" data-title="Personajes NPC" data-desc="" data-kind="image" data-url="media/personaje_npc.png" tabindex="0" role="button"><img alt=""><span></span></div></div></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q150 44 300 22 T600 22 T900 22 T1200 22 V44 H0Z" fill="#8fbcff" stroke="#241a3a" stroke-width="3"/></svg>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <h2>Contacto</h2>
+    <div class="contact">
+      <a class="card" href="mailto:isagallegota@gmail.com"><small>Correo</small><span class="val">isagallegota@gmail.com</span></a>
+      <a class="card" href="https://www.linkedin.com/in/isabella-gallego-tachack-b04711341" target="_blank" rel="noopener"><small>LinkedIn</small><span class="val">Isabella Gallego Tachack</span></a>
+      <a class="card" href="https://www.instagram.com/capybarissi/" target="_blank" rel="noopener"><small>Instagram</small><span class="val">@capybarissi</span></a>
+      <a class="card" href="tel:+573002861363"><small>Teléfono</small><span class="val">300 286 1363</span></a>
+    </div>
+    <p style="margin-top:1.6rem;font-weight:800">Bogotá D.C., Colombia</p>
+  </div>
+</section>
+
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-t" hidden>
+  <div class="lb-card">
+    <button class="lb-x" id="lb-x" type="button" aria-label="Cerrar">✕</button>
+    <div class="lb-img"><img id="lb-i" alt=""><video id="lb-v" controls playsinline preload="metadata" hidden></video></div>
+    <h3 id="lb-t"></h3>
+    <p id="lb-d"></p>
+  </div>
+</div>
+
+
+<footer>© 2026 Isabella Gallego Tachack</footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var slots=[].slice.call(document.querySelectorAll('.slot[data-id]'));
+var def={},lastSlot=null;
+slots.forEach(function(s){var d=s.dataset;def[d.id]={title:d.title||'',desc:d.desc||'',kind:d.kind||'',url:d.url||'',poster:d.poster||''};});
+function render(s){
+  var id=s.dataset.id,m=def[id],hero=id==='hero',img=s.querySelector('img'),sp=s.querySelector('span');
+  var src=m.kind==='video'?m.poster:m.url;
+  if(m.kind==='video'&&src){s.setAttribute('data-video','1');}else{s.removeAttribute('data-video');}
+  if(src){img.src=src;img.alt=m.title;s.classList.add('filled');}else{img.removeAttribute('src');s.classList.remove('filled');}
+  s.classList.toggle('soon',!src&&!hero);
+  sp.textContent='';
+  if(!src&&!hero){sp.appendChild(document.createTextNode(m.title));var sm=document.createElement('small');sm.textContent='Próximamente';sp.appendChild(sm);}
+  s.setAttribute('aria-label',hero?'Ilustración principal':m.title);
+  if(hero||!src){s.removeAttribute('tabindex');s.removeAttribute('role');}
+}
+var lb=$('lb'),lbi=$('lb-i'),lbv=$('lb-v'),lbt=$('lb-t'),lbd=$('lb-d');
+function openLb(s){
+  lastSlot=s;var m=def[s.dataset.id];
+  if(m.kind==='video'){lbv.src=m.url;lbv.hidden=false;lbi.hidden=true;}
+  else{lbv.hidden=true;lbi.hidden=false;lbi.src=m.url;lbi.alt=m.title;}
+  lbt.textContent=m.title;lbd.textContent=m.desc||'';
+  lb.hidden=false;lb.classList.add('open');$('lb-x').focus();
+}
+function closeLb(){lbv.pause();lbv.removeAttribute('src');lbv.load();lb.classList.remove('open');lb.hidden=true;if(lastSlot)lastSlot.focus();}
+$('lb-x').addEventListener('click',closeLb);
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLb();});
+slots.forEach(function(s){
+  function act(){if(s.classList.contains('filled')&&s.dataset.id!=='hero')openLb(s);}
+  s.addEventListener('click',act);
+  s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+  render(s);
+});
+})();
+</script>
+
+</body>
+</html>
